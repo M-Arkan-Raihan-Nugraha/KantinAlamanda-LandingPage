@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-alamanda-green: #14532d;
+  --color-alamanda-green-dark: #0d3b1f;
+  --color-alamanda-brown: #7c2d12;
+  --color-alamanda-yellow: #facc15;
+  --color-alamanda-cream: #fffbeb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-alamanda-cream);
+  color: #292524;
+}
