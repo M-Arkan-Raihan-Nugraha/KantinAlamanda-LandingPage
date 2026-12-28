@@ -28,6 +28,7 @@ export default function App() {
   const [kategori, setKategori] = useState<"Semua" | Kategori>("Semua");
   const [pencarian, setPencarian] = useState("");
   const [pesanan, setPesanan] = useState<Record<string, number>>({});
+  const [petaDimuat, setPetaDimuat] = useState(false);
 
   const menuTampil = useMemo(() => {
     const kata = pencarian.trim().toLowerCase();
@@ -80,10 +81,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-alamanda-cream text-stone-800">
-      <header className="sticky top-0 z-40 border-b border-amber-100 bg-alamanda-cream/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-amber-100 bg-alamanda-cream">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <a href="#beranda" className="shrink-0" aria-label="Kantin Alamanda">
-            <img src={images.logo} alt="Logo Kantin Alamanda" className="h-12 w-auto sm:h-14" />
+            <img src={images.logo} alt="Logo Kantin Alamanda" width={256} height={96} decoding="async" className="h-12 w-auto sm:h-14" />
           </a>
           <nav className="hidden items-center gap-6 text-sm font-semibold text-alamanda-green md:flex">
             <a href="#menu" className="hover:text-alamanda-brown">Menu</a>
@@ -136,13 +137,17 @@ export default function App() {
                 Pesan Sekarang
               </a>
             </div>
-            <p className="mt-6 text-sm font-medium text-stone-500">{ALAMAT}</p>
+            <p className="mt-6 text-sm font-medium text-stone-600">{ALAMAT}</p>
           </div>
           <div className="relative">
             <div className="absolute -inset-3 rounded-[2rem] bg-alamanda-yellow/40" aria-hidden="true" />
             <img
               src={images.hero}
               alt="Nasi kuning, soto Bandung, dan salad sayur buah Kantin Alamanda"
+              width={450}
+              height={270}
+              fetchPriority="high"
+              decoding="async"
               className="relative aspect-[4/3] w-full rounded-[2rem] object-cover shadow-xl"
             />
           </div>
@@ -264,6 +269,10 @@ export default function App() {
               <img
                 src={images.kueTradisional}
                 alt="Aneka kue tradisional untuk snack box Kantin Alamanda"
+                width={480}
+                height={358}
+                loading="lazy"
+                decoding="async"
                 className="aspect-[4/3] w-full rounded-3xl object-cover"
               />
             </div>
@@ -303,13 +312,29 @@ export default function App() {
                 </div>
               </div>
               <div className="overflow-hidden rounded-3xl border border-stone-200 shadow-sm">
-                <iframe
-                  title="Peta lokasi Kantin Alamanda di RS Rotinsulu, Bandung"
-                  src={mapsEmbedUrl}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="aspect-[4/3] w-full lg:h-full lg:min-h-[420px]"
-                />
+                {petaDimuat ? (
+                  <iframe
+                    title="Peta lokasi Kantin Alamanda di RS Rotinsulu, Bandung"
+                    src={mapsEmbedUrl}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="aspect-[4/3] w-full lg:h-full lg:min-h-[420px]"
+                  />
+                ) : (
+                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-4 bg-alamanda-cream p-8 text-center lg:h-full lg:min-h-[420px]">
+                    <p className="text-lg font-extrabold text-alamanda-green-dark">
+                      Kantin Alamanda di RS Rotinsulu
+                    </p>
+                    <p className="max-w-sm text-sm leading-relaxed text-stone-600">{ALAMAT}</p>
+                    <button
+                      type="button"
+                      onClick={() => setPetaDimuat(true)}
+                      className="rounded-full bg-alamanda-green px-6 py-3 font-extrabold text-white transition hover:bg-alamanda-green-dark"
+                    >
+                      Tampilkan Peta
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -319,13 +344,13 @@ export default function App() {
       <footer className="bg-alamanda-green-dark py-10 text-green-50">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 text-center sm:px-6">
           <div className="rounded-3xl bg-alamanda-cream px-6 py-3">
-            <img src={images.logo} alt="Logo Kantin Alamanda" className="h-16 w-auto" />
+            <img src={images.logo} alt="Logo Kantin Alamanda" width={256} height={96} loading="lazy" decoding="async" className="h-16 w-auto" />
           </div>
           <p className="text-sm text-green-100">{ALAMAT}</p>
           <p className="text-sm text-green-100">
             Pemesanan WhatsApp {WHATSAPP_DISPLAY}
           </p>
-          <p className="text-xs text-green-200/70">
+          <p className="text-xs text-green-100">
             Kantin Alamanda. Enak, bergizi, terjangkau.
           </p>
         </div>
@@ -347,7 +372,7 @@ function MenuCard({
 }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-sm transition hover:shadow-md">
-      <img src={item.foto} alt={item.nama} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+      <img src={item.foto} alt={item.nama} width={640} height={480} className="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async" />
       <div className="flex flex-1 flex-col p-5">
         <p className="text-xs font-extrabold uppercase tracking-wider text-alamanda-brown">
           {item.kategori}
@@ -395,6 +420,7 @@ function MenuCard({
                 href={whatsappLink(`Halo Kantin Alamanda, saya mau bertanya tentang ${item.nama}.`)}
                 target="_blank"
                 rel="noreferrer"
+                aria-label={`Tanya harga ${item.nama} via WhatsApp`}
                 className="rounded-full border-2 border-alamanda-green px-4 py-2 text-sm font-bold text-alamanda-green transition hover:bg-alamanda-green hover:text-white"
               >
                 Tanya via WA

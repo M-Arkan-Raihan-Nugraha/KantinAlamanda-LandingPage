@@ -34,5 +34,5 @@ Hasil build ada di folder `dist` dan siap di-deploy, misalnya ke Vercel atau Net
 ## Mengubah data
 
 - Daftar menu, harga, alamat, dan nomor WhatsApp ada di `src/data/menu.ts`.
-- Foto menu dan logo transparan ada di `src/assets/images.ts` sebagai data URI, supaya repositori bisa langsung di-deploy tanpa berkas gambar terpisah. Untuk mengganti foto, ganti nilai data URI pada kunci yang sesuai.
+- Foto menu dan logo transparan ada di `public/images` sebagai berkas `.svg` yang membungkus foto WebP, supaya browser bisa memuatnya terpisah, malas memuat foto di bawah lipatan, dan meng-cache-nya. Daftar path-nya ada di `src/assets/images.ts`. Favicon bunga alamanda ada di `public/favicon.svg`.
 - Tampilan utama ada di `src/App.tsx`.
