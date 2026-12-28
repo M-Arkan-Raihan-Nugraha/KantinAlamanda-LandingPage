@@ -110,11 +110,16 @@ export default function App() {
             <h1 className="mt-4 text-4xl font-extrabold leading-tight text-alamanda-green-dark sm:text-5xl">
               Makan enak dan bergizi, tanpa bikin kantong berat.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
-              Kantin Alamanda menyajikan nasi kuning, soto Bandung, salad segar,
-              minuman alami dari kebun sendiri, serta aneka snack dan kue tradisional.
-              Kami juga menerima pesanan nasi box dan snack box untuk berbagai acara.
-            </p>
+            <div className="mt-5 max-w-xl space-y-3 text-base leading-relaxed text-stone-600 sm:text-lg">
+              <p>
+                Kantin Alamanda menyajikan nasi kuning, soto bandung, salad segar.
+                Minuman alami dari bahan organik dari kebun sendiri, serta aneka
+                snack dan kue tradisional.
+              </p>
+              <p>
+                Kami juga menerima pesanan nasi box dan snack box untuk berbagai acara.
+              </p>
+            </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#menu"
@@ -359,7 +364,7 @@ function MenuCard({
                   onClick={onTambah}
                   className="rounded-full bg-alamanda-green px-4 py-2 text-sm font-bold text-white transition hover:bg-alamanda-green-dark"
                 >
-                  Tambah
+                  Order
                 </button>
               ) : (
                 <div className="flex items-center gap-2">
